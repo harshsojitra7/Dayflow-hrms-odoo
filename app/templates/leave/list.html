@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content-wrapper">
+    <div class="back-link">
+        <a href="{{ url_for('main.index') }}">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="card full-width-card">
+        <div class="header-actions">
+            <h2>My Leave Requests</h2>
+            <a href="{{ url_for('leave.apply') }}" class="btn-primary">Apply New Leave</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Admin Comment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leaves %}
+                    <tr>
+                        <td>{{ leave.leave_type }}</td>
+                        <td>{{ leave.start_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ leave.end_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ leave.reason }}</td>
+                        <td>
+                            <span class="status-badge {{ leave.status|lower }}">{{ leave.status }}</span>
+                        </td>
+                        <td>{{ leave.admin_comment or '-' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">No leave requests found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

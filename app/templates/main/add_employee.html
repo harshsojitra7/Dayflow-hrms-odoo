@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-wrapper">
+    <div class="back-link">
+        <a href="{{ url_for('main.admin_employees') }}">&larr; Back to Employees</a>
+    </div>
+
+    <div class="profile-detail-card">
+        <h2>Add New Employee</h2>
+        <p class="text-muted">Create a new employee account. Login ID and password will be auto-generated.</p>
+
+        <form action="{{ url_for('main.add_employee') }}" method="post" enctype="multipart/form-data">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="first_name">First Name *</label>
+                    <input type="text" id="first_name" name="first_name" required placeholder="Enter first name">
+                </div>
+                <div class="form-group">
+                    <label for="last_name">Last Name *</label>
+                    <input type="text" id="last_name" name="last_name" required placeholder="Enter last name">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required placeholder="employee@company.com">
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="job_position">Job Position</label>
+                    <input type="text" id="job_position" name="job_position" placeholder="e.g., Software Engineer">
+                </div>
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <input type="text" id="department" name="department" placeholder="e.g., Engineering">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone" placeholder="Phone number">
+                </div>
+                <div class="form-group">
+                    <label for="joining_date">Joining Date *</label>
+                    <input type="date" id="joining_date" name="joining_date" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="salary">Salary</label>
+                <input type="number" id="salary" name="salary" step="0.01" placeholder="Monthly salary">
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" rows="3" placeholder="Full address"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="profile_picture">Profile Picture (Optional)</label>
+                <input type="file" id="profile_picture" name="profile_picture" accept="image/*">
+                <p class="text-muted" style="font-size: 0.85rem; margin-top: 5px;">Allowed: JPG, JPEG, PNG, GIF (Max
+                    16MB)</p>
+            </div>
+
+            <div class="info-box" style="background: #e3f2fd; padding: 15px; border-radius: 8px; margin: 20px 0;">
+                <strong>Note:</strong>
+                <ul style="margin: 10px 0; padding-left: 20px;">
+                    <li>Login ID will be auto-generated in format: OI[FirstName2][LastName2][Year][SerialNum]</li>
+                    <li>A random password will be generated and must be changed on first login</li>
+                    <li>Employee will receive credentials via email (if configured)</li>
+                </ul>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Create Employee</button>
+                <a href="{{ url_for('main.admin_employees') }}" class="btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Set today's date as default
+    document.getElementById('joining_date').valueAsDate = new Date();
+</script>
+{% endblock %}

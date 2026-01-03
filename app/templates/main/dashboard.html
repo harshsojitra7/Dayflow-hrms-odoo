@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <header class="dashboard-header">
+        <div class="user-info">
+            <img src="{{ url_for('static', filename='images/default_profile.png') }}" alt="Profile"
+                class="avatar-small">
+            <span>{{ employee.first_name }} {{ employee.last_name }}</span>
+        </div>
+        <a href="{{ url_for('auth.logout') }}" class="btn-logout">Log Out</a>
+    </header>
+
+    <div class="dashboard-grid">
+        <!-- Profile Card -->
+        <div class="card profile-card">
+            <h3>My Profile</h3>
+            <div class="profile-summary">
+                <img src="{{ url_for('static', filename='images/default_profile.png') }}" alt="Profile"
+                    class="avatar-large">
+                <h4>{{ employee.first_name }} {{ employee.last_name }}</h4>
+                <p>{{ employee.job_position }}</p>
+                <a href="{{ url_for('main.profile') }}" class="btn-secondary">View Profile</a>
+            </div>
+        </div>
+
+        <!-- Attendance Card -->
+        <div class="card attendance-card">
+            <h3>Attendance</h3>
+            <div class="attendance-actions">
+                <p>Date: <span id="current-date"></span></p>
+                <div class="action-buttons">
+                    <form action="{{ url_for('attendance.check_in') }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-success">Check In</button>
+                    </form>
+                    <form action="{{ url_for('attendance.check_out') }}" method="post" style="display:inline;">
+                        <button type="submit" class="btn-danger">Check Out</button>
+                    </form>
+                </div>
+                <a href="{{ url_for('attendance.history') }}" class="link-text">View History</a>
+            </div>
+        </div>
+
+        <!-- Leave Card -->
+        <div class="card leave-card">
+            <h3>Leave</h3>
+            <div class="leave-summary">
+                <div class="leave-balance">
+                    <span>Paid Leave</span>
+                    <strong>12 Days</strong>
+                </div>
+                <div class="leave-balance">
+                    <span>Sick Leave</span>
+                    <strong>5 Days</strong>
+                </div>
+                <a href="{{ url_for('leave.apply') }}" class="btn-primary">Apply for Leave</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+</script>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content-wrapper">
+    <div class="back-link">
+        <a href="{{ url_for('main.admin_dashboard') }}">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="card full-width-card">
+        <h2>Pending Leave Requests</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Employee</th>
+                        <th>Type</th>
+                        <th>Dates</th>
+                        <th>Reason</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for leave in leaves %}
+                    <tr>
+                        <td>{{ leave.employee.first_name }} {{ leave.employee.last_name }}</td>
+                        <td>{{ leave.leave_type }}</td>
+                        <td>{{ leave.start_date.strftime('%Y-%m-%d') }} to {{ leave.end_date.strftime('%Y-%m-%d') }}
+                        </td>
+                        <td>{{ leave.reason }}</td>
+                        <td>
+                            <form action="{{ url_for('main.leave_approvals') }}" method="post" class="action-form">
+                                <input type="hidden" name="leave_id" value="{{ leave.id }}">
+                                <input type="text" name="comment" placeholder="Comment (optional)" class="input-sm">
+                                <button type="submit" name="action" value="approve"
+                                    class="btn-success btn-sm">Approve</button>
+                                <button type="submit" name="action" value="reject"
+                                    class="btn-danger btn-sm">Reject</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">No pending requests.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

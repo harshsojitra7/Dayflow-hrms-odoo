@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-wrapper">
+    <div class="back-link">
+        <a href="{{ url_for('main.index') }}">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="profile-detail-card">
+        <div class="profile-header">
+            <img src="{{ url_for('static', filename='images/default_profile.png') }}" alt="Profile" class="avatar-xl">
+            <div class="profile-title">
+                <h2>{{ employee.first_name }} {{ employee.last_name }}</h2>
+                <p>{{ employee.job_position }}</p>
+            </div>
+            <a href="{{ url_for('main.edit_profile') }}" class="btn-edit">Edit Profile</a>
+        </div>
+
+        <div class="profile-info-grid">
+            <div class="info-group">
+                <label>Employee ID</label>
+                <p>{{ employee.id }}</p> <!-- Using DB ID for now -->
+            </div>
+            <div class="info-group">
+                <label>Email</label>
+                <p>{{ employee.user.email }}</p>
+            </div>
+            <div class="info-group">
+                <label>Department</label>
+                <p>{{ employee.department or 'Not Assigned' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Phone</label>
+                <p>{{ employee.phone or 'Not Set' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Address</label>
+                <p>{{ employee.address or 'Not Set' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Joining Date</label>
+                <p>{{ employee.joining_date.strftime('%Y-%m-%d') if employee.joining_date else 'N/A' }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-form-section">
+        <div class="auth-card">
+            <h2 class="auth-title">Sign Up</h2>
+            <form action="{{ url_for('auth.signup') }}" method="post">
+                <div class="form-group">
+                    <label for="employee_id">Employee ID</label>
+                    <input type="text" id="employee_id" name="employee_id" placeholder="Enter your ID">
+                </div>
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required
+                        placeholder="Confirm your password">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </div>
+                <div class="auth-links">
+                    <p>Already have an account? <a href="{{ url_for('auth.login') }}">Sign In</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="auth-brand-section">
+        <div class="brand-content">
+            <h1 class="brand-title">Dayflow</h1>
+            <p class="brand-tagline">Every workday, perfectly aligned.</p>
+            <p class="brand-subtitle">Human Resource Management System</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

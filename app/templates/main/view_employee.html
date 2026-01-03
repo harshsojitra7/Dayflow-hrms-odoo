@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="profile-wrapper">
+    <div class="back-link">
+        <a href="{{ url_for('main.admin_employees') }}">← Back to Employees</a>
+    </div>
+
+    <div class="profile-detail-card">
+        <div class="profile-header">
+            <div class="avatar-section">
+                {% if employee.profile_picture %}
+                <img src="{{ employee.profile_picture }}" alt="{{ employee.first_name }}" class="avatar-xl">
+                {% else %}
+                <div class="avatar-placeholder-xl">
+                    {{ employee.first_name[0] }}{{ employee.last_name[0] if employee.last_name else '' }}
+                </div>
+                {% endif %}
+            </div>
+            <div class="profile-title">
+                <h2>{{ employee.first_name }} {{ employee.last_name }}</h2>
+                <p class="text-muted">{{ employee.job_position or 'Employee' }}</p>
+            </div>
+            {% if readonly %}
+            <span class="readonly-badge">View Only</span>
+            {% endif %}
+        </div>
+
+        <h3>Basic Information</h3>
+        <div class="profile-info-grid">
+            <div class="info-group">
+                <label>Login ID</label>
+                <p>{{ employee.user.login_id }}</p>
+            </div>
+            <div class="info-group">
+                <label>Email</label>
+                <p>{{ employee.user.email }}</p>
+            </div>
+            <div class="info-group">
+                <label>Department</label>
+                <p>{{ employee.department or 'N/A' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Job Position</label>
+                <p>{{ employee.job_position or 'N/A' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Phone</label>
+                <p>{{ employee.phone or 'N/A' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Joining Date</label>
+                <p>{{ employee.joining_date.strftime('%B %d, %Y') if employee.joining_date else 'N/A' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Salary</label>
+                <p>{{ '₹{:,.2f}'.format(employee.salary) if employee.salary else 'N/A' }}</p>
+            </div>
+            <div class="info-group">
+                <label>Address</label>
+                <p>{{ employee.address or 'N/A' }}</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 30px;">Attendance History</h3>
+        {% if attendances %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for att in attendances %}
+                <tr>
+                    <td>{{ att.date.strftime('%b %d, %Y') }}</td>
+                    <td>{{ att.check_in.strftime('%I:%M %p') if att.check_in else '-' }}</td>
+                    <td>{{ att.check_out.strftime('%I:%M %p') if att.check_out else '-' }}</td>
+                    <td>
+                        <span class="status-badge {{ att.status.lower() if att.status else 'absent' }}">
+                            {{ att.status or 'Absent' }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No attendance records found.</p>
+        {% endif %}
+
+        <h3 style="margin-top: 30px;">Leave Requests</h3>
+        {% if leaves %}
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for leave in leaves %}
+                <tr>
+                    <td>{{ leave.leave_type }}</td>
+                    <td>{{ leave.start_date.strftime('%b %d, %Y') }}</td>
+                    <td>{{ leave.end_date.strftime('%b %d, %Y') }}</td>
+                    <td>{{ leave.reason[:50] }}...</td>
+                    <td>
+                        <span class="status-badge {{ leave.status.lower() }}">
+                            {{ leave.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-muted">No leave requests found.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

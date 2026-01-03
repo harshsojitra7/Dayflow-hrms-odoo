@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-form-section">
+        <div class="auth-card">
+            <h2 class="auth-title">Sign In</h2>
+            <form action="{{ url_for('auth.login') }}" method="post">
+                <div class="form-group">
+                    <label for="login_id">Login ID / Email</label>
+                    <input type="text" id="login_id" name="login_id" required
+                        placeholder="Enter your login ID or email">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </div>
+                <div class="auth-links">
+                    <p>Don't have an account? Contact your HR administrator.</p>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="auth-brand-section">
+        <div class="brand-content">
+            <h1 class="brand-title">Dayflow</h1>
+            <p class="brand-tagline">Every workday, perfectly aligned.</p>
+            <p class="brand-subtitle">Human Resource Management System</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

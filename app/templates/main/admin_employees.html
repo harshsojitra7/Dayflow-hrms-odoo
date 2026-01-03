@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <div class="admin-header">
+        <div class="header-left">
+            <h1>Employees Directory</h1>
+            <p class="text-muted">{{ employees|length }} Total Employees</p>
+        </div>
+        <div class="header-right">
+            <a href="{{ url_for('main.add_employee') }}" class="btn-primary" style="margin-right: 20px;">+ Add
+                Employee</a>
+            <div class="user-info">
+                <span>{{ current_user.employee.first_name }} {{ current_user.employee.last_name }}</span>
+                <span class="role-badge">Admin</span>
+            </div>
+            <a href="{{ url_for('auth.logout') }}" class="btn-logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="employee-grid">
+        {% for emp_data in employees %}
+        <a href="{{ url_for('main.view_employee', employee_id=emp_data.employee.id) }}" class="employee-card">
+            <div class="status-indicator status-{{ emp_data.status }}">
+                {% if emp_data.status == 'present' %}
+                <span class="dot green" title="Present"></span>
+                {% elif emp_data.status == 'leave' %}
+                <span class="icon" title="On Leave">✈️</span>
+                {% else %}
+                <span class="dot yellow" title="Absent"></span>
+                {% endif %}
+            </div>
+
+            <div class="employee-avatar">
+                {% if emp_data.employee.profile_picture %}
+                <img src="{{ url_for('static', filename=emp_data.employee.profile_picture) }}"
+                    alt="{{ emp_data.employee.first_name }}">
+                {% else %}
+                <div class="avatar-placeholder">
+                    {{ emp_data.employee.first_name[0] }}{{ emp_data.employee.last_name[0] if
+                    emp_data.employee.last_name else '' }}
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="employee-info">
+                <h3>{{ emp_data.employee.first_name }} {{ emp_data.employee.last_name }}</h3>
+                <p class="login-id">{{ emp_data.user.login_id }}</p>
+                <p class="position">{{ emp_data.employee.job_position or 'N/A' }}</p>
+                <p class="department">{{ emp_data.employee.department or 'N/A' }}</p>
+            </div>
+        </a>
+        {% else %}
+        <div class="no-employees">
+            <p>No employees found.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

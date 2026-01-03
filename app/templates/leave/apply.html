@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content-wrapper">
+    <div class="back-link">
+        <a href="{{ url_for('main.index') }}">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="card form-card">
+        <h2>Apply for Leave</h2>
+        <form action="{{ url_for('leave.apply') }}" method="post">
+            <div class="form-group">
+                <label for="leave_type">Leave Type</label>
+                <select id="leave_type" name="leave_type" required>
+                    <option value="">Select Leave Type</option>
+                    <option value="Paid Leave">Paid Leave</option>
+                    <option value="Sick Leave">Sick Leave</option>
+                    <option value="Unpaid Leave">Unpaid Leave</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="start_date">Start Date</label>
+                    <input type="date" id="start_date" name="start_date" required>
+                </div>
+                <div class="form-group">
+                    <label for="end_date">End Date</label>
+                    <input type="date" id="end_date" name="end_date" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="reason">Reason</label>
+                <textarea id="reason" name="reason" rows="4" required placeholder="Enter reason for leave"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Submit Request</button>
+                <a href="{{ url_for('main.index') }}" class="btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content-wrapper">
+    <div class="back-link">
+        <a href="{{ url_for('main.index') }}">&larr; Back to Dashboard</a>
+    </div>
+
+    <div class="card full-width-card">
+        <h2>Attendance History</h2>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for attendance in attendances %}
+                    <tr>
+                        <td>{{ attendance.date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ attendance.check_in.strftime('%H:%M:%S') if attendance.check_in else '-' }}</td>
+                        <td>{{ attendance.check_out.strftime('%H:%M:%S') if attendance.check_out else '-' }}</td>
+                        <td>
+                            <span class="status-badge {{ attendance.status|lower }}">{{ attendance.status }}</span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4">No attendance records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
